@@ -1,6 +1,8 @@
 const http = require('http');
 
 // ========== База данных ==========
+const nextYearDate = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 const db = {
   plans: [
     { id: 1, name: 'Free',       price: 0,     period: 'month', features: { api_calls: 100,  storage_gb: 1,  users: 1,  support: 'none'     }},
@@ -19,10 +21,10 @@ const db = {
   payments: [],
   invoices: [],
   promocodes: [
-    { code: 'WELCOME20', discount_percent: 20, valid_until: '2027-12-31', max_uses: 100, used: 0, active: true },
+    { code: 'WELCOME20', discount_percent: 20, valid_until: 'nextYearDate', max_uses: 100, used: 0, active: true },
     { code: 'HALF50',    discount_percent: 50, valid_until: '2026-01-01', max_uses: 10,  used: 0, active: true },
     { code: 'EXPIRED',   discount_percent: 10, valid_until: '2025-01-01', max_uses: 100, used: 0, active: true },
-    { code: 'USED100',   discount_percent: 15, valid_until: '2027-12-31', max_uses: 1,   used: 1, active: true },
+    { code: 'USED100',   discount_percent: 15, valid_until: 'nextYearDate', max_uses: 1,   used: 1, active: true },
   ],
 };
 
